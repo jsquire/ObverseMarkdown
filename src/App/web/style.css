@@ -1,7 +1,7 @@
 /*
-  Overrides on top of the vendored github-markdown-css (light, plus dark dimmed).
+  Overrides on top of the vendored github-markdown-css (light and dark dimmed).
   The page follows the app theme through data-theme, set from every host message. Before the first message it
-  follows the system color scheme. Colors use GitHub Primer primitives with a neutral dark background.
+  follows the system color scheme. Keep the preview's base colors in sync with the vendored GitHub styles.
 */
 
 :root {
@@ -13,7 +13,7 @@
 }
 
 :root[data-theme="dark"] {
-    --obv-bg: #1e1e1e;
+    --obv-bg: #212830;
     --obv-fg-muted: #9198a1;
     --obv-border: #3d444d;
     --obv-blocked-bg: #ae7c1426;
@@ -23,13 +23,8 @@
 /* Avoids a white flash in dark mode before the host's first message sets data-theme. */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-        --obv-bg: #1e1e1e;
+        --obv-bg: #212830;
     }
-}
-
-/* Dimmed foreground. The vendored file uses #f0f6fc, which is harsher than the editor text. */
-:root[data-theme="dark"] .markdown-body {
-    color: #d1d7e0;
 }
 
 html {
