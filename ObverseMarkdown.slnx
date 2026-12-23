@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/App/ObverseMarkdown.csproj" />
+  <Project Path="src/Markdown/Obverse.Markdown.csproj" />
+  <Project Path="tests/Obverse.Tests.csproj" />
+</Solution>

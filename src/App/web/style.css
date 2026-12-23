@@ -1,0 +1,118 @@
+/*
+  Overrides on top of the vendored github-markdown-css (light, plus dark dimmed).
+  The page follows the app theme through data-theme, set from every host message. Before the first message it
+  follows the system color scheme. Colors use GitHub Primer primitives with a neutral dark background.
+*/
+
+:root {
+    --obv-bg: #ffffff;
+    --obv-fg-muted: #59636e;
+    --obv-border: #d1d9e0;
+    --obv-blocked-bg: #fff8c5;
+    --obv-accent: #0969da;
+}
+
+:root[data-theme="dark"] {
+    --obv-bg: #1e1e1e;
+    --obv-fg-muted: #9198a1;
+    --obv-border: #3d444d;
+    --obv-blocked-bg: #ae7c1426;
+    --obv-accent: #478be6;
+}
+
+/* Avoids a white flash in dark mode before the host's first message sets data-theme. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --obv-bg: #1e1e1e;
+    }
+}
+
+/* Dimmed foreground. The vendored file uses #f0f6fc, which is harsher than the editor text. */
+:root[data-theme="dark"] .markdown-body {
+    color: #d1d7e0;
+}
+
+html {
+    background: var(--obv-bg);
+}
+
+body {
+    margin: 0;
+}
+
+.markdown-body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 25px;
+    background-color: var(--obv-bg);
+    /* GitHub's 16px base plus 2pt */
+    font-size: calc(16px + 2pt);
+}
+
+/* The vendored file uses data: URL masks, which the preview's Content Security Policy blocks. */
+.markdown-body h1:hover .anchor .octicon-link:before,
+.markdown-body h2:hover .anchor .octicon-link:before,
+.markdown-body h3:hover .anchor .octicon-link:before,
+.markdown-body h4:hover .anchor .octicon-link:before,
+.markdown-body h5:hover .anchor .octicon-link:before,
+.markdown-body h6:hover .anchor .octicon-link:before {
+    -webkit-mask-image: url("vendor/octicons/link-16.svg");
+    mask-image: url("vendor/octicons/link-16.svg");
+}
+
+.markdown-body .markdown-alert .markdown-alert-title::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    background-color: currentColor;
+    -webkit-mask: var(--obv-alert-icon) center / contain no-repeat;
+    mask: var(--obv-alert-icon) center / contain no-repeat;
+}
+
+.markdown-body .markdown-alert-note { --obv-alert-icon: url("vendor/octicons/info-16.svg"); }
+.markdown-body .markdown-alert-tip { --obv-alert-icon: url("vendor/octicons/light-bulb-16.svg"); }
+.markdown-body .markdown-alert-important { --obv-alert-icon: url("vendor/octicons/report-16.svg"); }
+.markdown-body .markdown-alert-warning { --obv-alert-icon: url("vendor/octicons/alert-16.svg"); }
+.markdown-body .markdown-alert-caution { --obv-alert-icon: url("vendor/octicons/stop-16.svg"); }
+
+.markdown-body .obv-blocked {
+    display: inline-block;
+    padding: 2px 8px;
+    color: var(--obv-fg-muted);
+    background: var(--obv-blocked-bg);
+    border: 1px dashed var(--obv-border);
+    border-radius: 6px;
+    font-size: 85%;
+}
+
+/* Media stays unloaded until the play button is pressed. */
+.markdown-body .obv-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    color: var(--obv-accent);
+    background: transparent;
+    border: 1px solid var(--obv-border);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 85%;
+    cursor: pointer;
+}
+
+.markdown-body .obv-play::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("vendor/octicons/play-16.svg") center / contain no-repeat;
+    mask: url("vendor/octicons/play-16.svg") center / contain no-repeat;
+}
+
+.markdown-body video,
+.markdown-body audio {
+    max-width: 100%;
+}

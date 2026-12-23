@@ -1,0 +1,328 @@
+{
+  "minimumAgeDays": 7,
+  "ageExceptions": [],
+  "packages": [
+    {
+      "name": "github-markdown-css",
+      "version": "5.9.0",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-tmT5sY+zvg2302XLYEfH2mtkViIM1SWf2nvYoF5N1ZsO0V6B2qZTiw3GOzw4vpjLygK/KG35qRlPFweHqfzz5w==",
+      "license": "MIT",
+      "vendored": true,
+      "files": [
+        {
+          "path": "src/App/Web/vendor/github-markdown-css/github-markdown-light.css",
+          "sha256": "DE2D14B5290B8CF2AF74C95E92560D9C00642AE72DE0B856CECE3E4EDDB2D885"
+        },
+        {
+          "path": "src/App/Web/vendor/github-markdown-css/github-markdown-dark-dimmed.css",
+          "sha256": "71B98828FC99B13648AB2C3AA4FD84D8F4168D6150C13D567625133E6570D024"
+        },
+        {
+          "path": "src/App/Web/vendor/github-markdown-css/license",
+          "sha256": "5C932D88256B4AB958F64A856FA48E8BD1F55BC1D96B8149C65689E0C61789D3"
+        }
+      ]
+    },
+    {
+      "name": "@primer/octicons",
+      "version": "19.43.0",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-sOFYFCvZm6Nk7SgjfGk801rWIN2XzwsbDrDLzJcQi+YeeFBWMCgEX9OPJc7/9HDYAUF3LeYiAFgXFDWeiPl1kA==",
+      "license": "MIT",
+      "vendored": true,
+      "files": [
+        {
+          "path": "src/App/Web/vendor/octicons/LICENSE",
+          "sha256": "DA259C8BD0DE62713CCDCF88910AEBCA810644F98C2C912BAD814FC79EA778DF"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/info-16.svg",
+          "sha256": "DCAC4886D4F30F13EF6DB160EE011AA5D78F6A462EA7F3CDB68EF07E9C80E49F"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/light-bulb-16.svg",
+          "sha256": "B11257B0A6E8A96C2E3983ABD4BCA2D75DDB6E6E473DF56ECC5386399894D5CF"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/report-16.svg",
+          "sha256": "F0E44518E82C06D77EC11B5C3320F655C25CEBA11C692843EFA8B5FD4C70206D"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/alert-16.svg",
+          "sha256": "32919054BF2D0856CA77C474B49137701766DA94A701A1F1A4FB063AAE9610EA"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/stop-16.svg",
+          "sha256": "4936114B6E2122A5341A64217143F4C364C59030E68B9BCCA71C6B218F163087"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/link-16.svg",
+          "sha256": "274B31DCE5C70009C7E7FC59AE217DD4CBC3015D713C99724B9B4E2B4D845BF8"
+        },
+        {
+          "path": "src/App/Web/vendor/octicons/play-16.svg",
+          "sha256": "EBC8A95D58DD1847B2F2D17A27937D01517514C43CB27EA4EC96432B4B71551D"
+        }
+      ]
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
+      "license": "MIT",
+      "vendored": false,
+      "files": []
+    },
+    {
+      "name": "@wooorm/starry-night",
+      "version": "3.11.0",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-xs0DlS8BYDIoLIYAezO+XRSPPUjeVhAwHWbOno/p16S4Ik63JRfHFjfkHO1wJwQ8r0Cq6leGuWqHKpH7G1BS6g==",
+      "license": "MIT",
+      "vendored": true,
+      "files": [
+        {
+          "path": "src/App/Web/vendor/starry-night/license",
+          "sha256": "E620971C29D750DF627F71F4E629618EF8FCBBEA134AB95B344FC0C1A757CAD1"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lib/index.js",
+          "sha256": "AEB6AA34A766A235B0378BE1C411F498BBCF398AF1637CD23FB17C914C94CB4A"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lib/parse.js",
+          "sha256": "4F4196E1DC63731AFFBED752D869D23DC755199F5F5BA8022C50E6A9B18A604C"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lib/theme.js",
+          "sha256": "C7466C45AB7548F4A51A0D594E0C53E1FBBA11A356B1B589BA034D96123FA146"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lib/get-oniguruma.default.js",
+          "sha256": "656B5E0AF3AC7DD23B976B192E4E7D952E450F24F3481016555E08A99147E4FA"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.c.js",
+          "sha256": "EB56606A20B05AAF3DC4DED0304A4ABF621AF13F6CCBF91FF0DC233A227674F7"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.c++.js",
+          "sha256": "4DDA20E2671201B83DFAAE750B40997D0E22F27073B739EE0110556F65883FB5"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.cs.js",
+          "sha256": "B24600833363A237D3DF67EFC69C0C76AE0AEC196C08A87DA72933A4310413B9"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.css.js",
+          "sha256": "735B3ACE72AD9D4F36D595305F219F33B0664DEE4F520E204099E3F8868F3E64"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.css.less.js",
+          "sha256": "1D647AF612E196B96098E7B9C00518E7F778DB342CA94E0552D00D6496D8F027"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.css.scss.js",
+          "sha256": "A5A6F3A063BD64897CC4D46C9E091D2355692874CE534E518CFEE13182E67A06"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.diff.js",
+          "sha256": "AD3D92EF02CD9EF86571A470EA3B13D3E2C0D845998C857034B71C0B8FE10577"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.go.js",
+          "sha256": "A85E9C13BC8CB7F11C9B1814C96EF3CB8B6CD42D7150914136AE4CF1F194EF76"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.graphql.js",
+          "sha256": "0531B601112A14E8EF32733611512394A548003B0A05310DAD9238B1901E0DE2"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.ini.js",
+          "sha256": "8B3126AFB89E9AD6D823473DDD2E134221991085EAFB1199AB2D0BC8AA4728CE"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.java.js",
+          "sha256": "706ACB9B1169955A9D2B00A43D058F7A3D67087CF9EFEA25B823FA55E23E4E09"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.js.js",
+          "sha256": "1723D4837CCA245289E1A41F1F4A9ACAF2F80C07CD7E689F69248BE046517B2F"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.json.js",
+          "sha256": "D090A5BEF9DF2BC3CF93A3236BD2D0D90248C08CE34454753D6CB0DB978D608F"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.kotlin.js",
+          "sha256": "E247AF45579A8B0EB0029740E89FEA588BF9619D769C1A01715593578A743686"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.lua.js",
+          "sha256": "501C1AAD772F6D802BFA40996250F93D18B07EE8B113AE2634154CC3C8D3ED77"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.makefile.js",
+          "sha256": "FDA67BA3B258893BCC95751E0334836101BACF742AFFD06207C223AD4BD123F5"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.objc.js",
+          "sha256": "A34E0EAFC674BE62615952F0A75D4EDCF7377326409557E796213300C827BA34"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.objc.platform.js",
+          "sha256": "F1CA929E24F27E214A980059C4EA9DB6E76A65DF3447AA3BABBD4E13E55E5250"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.perl.js",
+          "sha256": "DA39A5AE8C92ABC832C67C46B721994619D00706E194F7EC8144FDC7231E3CB5"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.powershell.js",
+          "sha256": "B1EA7F3CB9BFDAAD353DBA81A972059A378BF478ECEFF19A4AEBED50A6FAF30C"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.python.js",
+          "sha256": "793585051DDD35C300848591647E2B656B92970A65505286AC3B962471919EA7"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.r.js",
+          "sha256": "E8EAC613AD2269EDBB8FD0A116917358AEB7F7C03DACEDFF325C64BF6274E778"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.ruby.js",
+          "sha256": "96A2E36E403AECE5FF2230B32E24F73A97CE7577095086FB9BC58123C9E1ADE7"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.rust.js",
+          "sha256": "6E3D302F26FF2F42DC3F295E662603EC522275E327C83BEDBA47F66970896CCB"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.shell.js",
+          "sha256": "B5FA7D36472A71F14DBF7355ACB1A312827520202E5E6383743CAE488F983E10"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.sql.js",
+          "sha256": "09C8D862326E9D8A1044658CB033937E5F82E5F8C778C452166866F0D606A086"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.swift.js",
+          "sha256": "19931896D850061FDA8AEE1609B0CF5429501133A4B8EBDB98E2FF8F21DC6CDE"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.ts.js",
+          "sha256": "BD960CE281E152B83FC757CF792597FAFB494909740AB1EC9ACD927340F9ED31"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.vbnet.js",
+          "sha256": "82AF5AE2C7079FA2E18790BA4AF126BBDBB4B4A2DA260FE4A6B758AB213AB1E3"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/source.yaml.js",
+          "sha256": "3BCD3274D1B102E3DEB565551E5562B0390A22779E9EA2127F85E3F28BDE4C17"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/text.html.basic.js",
+          "sha256": "F5C065113C67094989FCBFE784D6565DBD23ED89F8C27D56E21DFB0B8ED5D0B5"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/text.html.php.js",
+          "sha256": "EB76876156CBCBC829A1270D70258BB04DF01151E321D32EC459F5484F21D19F"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/text.md.js",
+          "sha256": "2C40CC43B3C84D2C8A4A9C43639E662EF36EDF462339B692960D7BDD264C16B1"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/text.xml.js",
+          "sha256": "4AE67DCDB1B34E22C15F88DBF36F9BFCA905F773DD81B0C9F4EAE46A589EABE2"
+        },
+        {
+          "path": "src/App/Web/vendor/starry-night/lang/text.xml.svg.js",
+          "sha256": "D036767F3F0653684EE5B114D7426F89906026D0402066BBDEBA99D2CEEE198A"
+        }
+      ]
+    },
+    {
+      "name": "@types/hast",
+      "version": "3.0.5",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==",
+      "license": "MIT",
+      "vendored": false,
+      "files": []
+    },
+    {
+      "name": "import-meta-resolve",
+      "version": "4.2.0",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==",
+      "license": "MIT",
+      "vendored": false,
+      "files": []
+    },
+    {
+      "name": "vscode-oniguruma",
+      "version": "2.0.1",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-poJU8iHIWnC3vgphJnrLZyI3YdqRlR27xzqDmpPXYzA93R4Gk8z7T6oqDzDoHjoikA2aS82crdXFkjELCdJsjQ==",
+      "license": "MIT",
+      "vendored": true,
+      "files": [
+        {
+          "path": "src/App/Web/vendor/vscode-oniguruma/main.js",
+          "sha256": "D49F2BFCBFFCA8732AAC82FB84DB5AAB2521BCF0ACB612F27454DC75CAB85B82"
+        },
+        {
+          "path": "src/App/Web/vendor/vscode-oniguruma/onig.wasm",
+          "sha256": "76EBC1F0D87B2E7449A45FF3CD1A1546A9F05F54BDAC44EE03E8A2B8348897BE"
+        },
+        {
+          "path": "src/App/Web/vendor/vscode-oniguruma/LICENSE.txt",
+          "sha256": "DDDE8ABA8FE72B4830E27901FC78733EB6DB7B6C653161075DE213A6ADEDA3FD"
+        },
+        {
+          "path": "src/App/Web/vendor/vscode-oniguruma/NOTICES.txt",
+          "sha256": "615D94D89EACC046241518C247F6650A5DF80D1ADF4B284A756F500867620B35"
+        }
+      ]
+    },
+    {
+      "name": "vscode-textmate",
+      "version": "9.4.0",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-Atz4eCs8R2fpF9hHVa6MwkmEL7YGvjlQBwCQuMxRuWArrO3O+Y/cTUYrA4UIM3bj4iR5IEHjN7anPeuszwu5MA==",
+      "license": "MIT",
+      "vendored": true,
+      "files": [
+        {
+          "path": "src/App/Web/vendor/vscode-textmate/main.js",
+          "sha256": "9D6368B32205DE5DC833F337F9C173E2C66B1C5629E088E15AEA019AD12F367A"
+        },
+        {
+          "path": "src/App/Web/vendor/vscode-textmate/LICENSE.md",
+          "sha256": "B5CB7FF7859E7D282D98FC43AB081B0DDA5DC659DC3385CF65740C759A7E6A6C"
+        }
+      ]
+    },
+    {
+      "name": "@types/unist",
+      "version": "3.0.3",
+      "adoptedOn": "2026-12-11T21:06:36Z",
+      "integrity": "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==",
+      "license": "MIT",
+      "vendored": false,
+      "files": []
+    }
+  ],
+  "data": {
+    "gemoji": {
+      "source": "https://github.com/github/gemoji/blob/v4.1.0/db/emoji.json",
+      "version": "v4.1.0",
+      "license": "MIT",
+      "sha256": "B174AE2AEB321B52F64ADB9FF412F966A7F338839D780784DD15DCAD702C2DD6"
+    }
+  }
+}

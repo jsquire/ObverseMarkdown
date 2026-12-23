@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="Squire.Obverse.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid
+        x:Name="Root"
+        AllowDrop="True"
+        Background="{ThemeResource ObverseBackgroundBrush}"
+        DragOver="OnRootDragOver"
+        Drop="OnRootDrop"
+        PreviewKeyDown="OnRootPreviewKeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="TitleBarArea" Height="48" Background="{ThemeResource ObverseChromeBrush}" SizeChanged="OnTitleBarLayoutChanged">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <MenuBar x:Name="MainMenu" VerticalAlignment="Center" SizeChanged="OnTitleBarLayoutChanged">
+                <MenuBar.Resources>
+                    <!-- The menu bar titles are template buttons, which read this resource rather than an inherited FontSize -->
+                    <StaticResource x:Key="ControlContentThemeFontSize" ResourceKey="ObverseMenuFontSize" />
+                </MenuBar.Resources>
+                <MenuBarItem Title="File" AccessKey="F">
+                    <MenuFlyoutItem Text="New window" KeyboardAcceleratorTextOverride="Ctrl+N" Click="OnNewWindowClicked" />
+                    <MenuFlyoutItem Text="Open..." KeyboardAcceleratorTextOverride="Ctrl+O" Click="OnOpenClicked" />
+                    <MenuFlyoutSubItem x:Name="RecentFilesMenu" Text="Open recent" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Save" KeyboardAcceleratorTextOverride="Ctrl+S" Click="OnSaveClicked" />
+                    <MenuFlyoutItem Text="Save as..." KeyboardAcceleratorTextOverride="Ctrl+Shift+S" Click="OnSaveAsClicked" />
+                    <MenuFlyoutItem Text="Discard changes..." Click="OnDiscardChangesClicked" />
+                    <MenuFlyoutSeparator />
+                    <ToggleMenuFlyoutItem x:Name="AssociationMenuItem" Text="Offer for .md files in Open with" Click="OnAssociationClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Close window" KeyboardAcceleratorTextOverride="Ctrl+W" Click="OnCloseClicked" />
+                </MenuBarItem>
+                <MenuBarItem Title="Edit" AccessKey="E">
+                    <MenuFlyoutItem Text="Undo" KeyboardAcceleratorTextOverride="Ctrl+Z" Click="OnUndoClicked" />
+                    <MenuFlyoutItem Text="Redo" KeyboardAcceleratorTextOverride="Ctrl+Y" Click="OnRedoClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Cut" KeyboardAcceleratorTextOverride="Ctrl+X" Click="OnCutClicked" />
+                    <MenuFlyoutItem Text="Copy" KeyboardAcceleratorTextOverride="Ctrl+C" Click="OnCopyClicked" />
+                    <MenuFlyoutItem Text="Paste" KeyboardAcceleratorTextOverride="Ctrl+V" Click="OnPasteClicked" />
+                    <MenuFlyoutItem Text="Select all" KeyboardAcceleratorTextOverride="Ctrl+A" Click="OnSelectAllClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Find..." KeyboardAcceleratorTextOverride="Ctrl+F" Click="OnFindClicked" />
+                    <MenuFlyoutItem Text="Replace..." KeyboardAcceleratorTextOverride="Ctrl+H" Click="OnReplaceClicked" />
+                    <MenuFlyoutItem Text="Find next" KeyboardAcceleratorTextOverride="F3" Click="OnFindNextClicked" />
+                    <MenuFlyoutItem Text="Find previous" KeyboardAcceleratorTextOverride="Shift+F3" Click="OnFindPreviousClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Bold" KeyboardAcceleratorTextOverride="Ctrl+B" Click="OnBoldClicked" />
+                    <MenuFlyoutItem Text="Italic" KeyboardAcceleratorTextOverride="Ctrl+I" Click="OnItalicClicked" />
+                    <MenuFlyoutItem Text="Link" KeyboardAcceleratorTextOverride="Ctrl+K" Click="OnLinkClicked" />
+                </MenuBarItem>
+                <MenuBarItem Title="View" AccessKey="V">
+                    <ToggleMenuFlyoutItem x:Name="PreviewMenuItem" Text="Preview" KeyboardAcceleratorTextOverride="Ctrl+P" Click="OnPreviewClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutSubItem x:Name="ThemeMenu" Text="Theme">
+                        <RadioMenuFlyoutItem x:Name="ThemeSystemItem" Text="Use system setting" GroupName="Theme" Tag="System" Click="OnThemeClicked" />
+                        <RadioMenuFlyoutItem x:Name="ThemeLightItem" Text="Light" GroupName="Theme" Tag="Light" Click="OnThemeClicked" />
+                        <RadioMenuFlyoutItem x:Name="ThemeDarkItem" Text="Dark" GroupName="Theme" Tag="Dark" Click="OnThemeClicked" />
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem Text="Import from VS Code" Click="OnImportVsCodeThemeClicked" />
+                        <MenuFlyoutItem Text="Import from Zed" Click="OnImportZedThemeClicked" />
+                        <MenuFlyoutItem Text="Import theme files..." Click="OnImportThemeFilesClicked" />
+                        <MenuFlyoutItem Text="Open themes folder" Click="OnOpenThemesFolderClicked" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSubItem x:Name="FontSizeMenu" Text="Editor font size" />
+                    <MenuFlyoutItem Text="Edit preview stylesheet" Click="OnEditPreviewStylesheetClicked" />
+                    <ToggleMenuFlyoutItem x:Name="WordWrapMenuItem" Text="Word wrap" Click="OnWordWrapClicked" />
+                    <ToggleMenuFlyoutItem x:Name="SpellCheckMenuItem" Text="Spell check" Click="OnSpellCheckClicked" />
+                    <ToggleMenuFlyoutItem x:Name="RemoteImagesMenuItem" Text="Load remote images" Click="OnRemoteImagesClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Zoom in" KeyboardAcceleratorTextOverride="Ctrl+Plus" Click="OnZoomInClicked" />
+                    <MenuFlyoutItem Text="Zoom out" KeyboardAcceleratorTextOverride="Ctrl+Minus" Click="OnZoomOutClicked" />
+                    <MenuFlyoutItem Text="Restore default zoom" KeyboardAcceleratorTextOverride="Ctrl+0" Click="OnZoomResetClicked" />
+                    <MenuFlyoutItem Text="Full screen" KeyboardAcceleratorTextOverride="F11" Click="OnFullScreenClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Preview developer tools" Click="OnDevToolsClicked" />
+                </MenuBarItem>
+                <MenuBarItem Title="Help" AccessKey="H">
+                    <MenuFlyoutItem Text="Keyboard shortcuts" KeyboardAcceleratorTextOverride="F1" Click="OnShortcutsClicked" />
+                    <MenuFlyoutItem Text="Third-party notices" Click="OnNoticesClicked" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="About Obverse Markdown" Click="OnAboutClicked" />
+                </MenuBarItem>
+            </MenuBar>
+
+            <Grid x:Name="TitleRegion" Grid.Column="1" Background="Transparent">
+                <TextBlock
+                    x:Name="TitleText"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource ObverseMutedForegroundBrush}"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="NoWrap" />
+            </Grid>
+
+            <!-- Centered on the whole title bar. The window marks these bounds as pass-through so clicks reach the buttons -->
+            <StackPanel
+                x:Name="TitleBarButtons"
+                Grid.ColumnSpan="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                SizeChanged="OnTitleBarLayoutChanged"
+                Spacing="4">
+                <StackPanel.Resources>
+                    <Style x:Key="TitleBarButtonStyle" TargetType="ButtonBase">
+                        <Setter Property="Width" Value="36" />
+                        <Setter Property="Height" Value="32" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="IsTabStop" Value="False" />
+                    </Style>
+                </StackPanel.Resources>
+                <Button
+                    AutomationProperties.Name="Save"
+                    Click="OnSaveClicked"
+                    Style="{StaticResource TitleBarButtonStyle}"
+                    ToolTipService.ToolTip="Save (Ctrl+S)">
+                    <SymbolIcon Foreground="{ThemeResource ObverseSaveIconBrush}" Symbol="Save" />
+                </Button>
+                <ToggleButton
+                    x:Name="PreviewToggleButton"
+                    AutomationProperties.Name="Preview"
+                    Checked="OnPreviewToggleButtonChanged"
+                    Unchecked="OnPreviewToggleButtonChanged"
+                    Style="{StaticResource TitleBarButtonStyle}"
+                    ToolTipService.ToolTip="Preview (Ctrl+P)">
+                    <ToggleButton.Resources>
+                        <!-- A subtle checked fill keeps the colored icon readable instead of the default accent fill -->
+                        <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="SubtleFillColorSecondaryBrush" />
+                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="SubtleFillColorTertiaryBrush" />
+                        <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
+                        <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="ControlFillColorTransparentBrush" />
+                        <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="ControlFillColorTransparentBrush" />
+                    </ToggleButton.Resources>
+                    <SymbolIcon Foreground="{ThemeResource ObversePreviewIconBrush}" Symbol="Preview" />
+                </ToggleButton>
+                <Button
+                    AutomationProperties.Name="Zoom out"
+                    Click="OnZoomOutClicked"
+                    Style="{StaticResource TitleBarButtonStyle}"
+                    ToolTipService.ToolTip="Zoom out (Ctrl+Minus)">
+                    <SymbolIcon Foreground="{ThemeResource ObverseZoomIconBrush}" Symbol="ZoomOut" />
+                </Button>
+                <Button
+                    AutomationProperties.Name="Zoom in"
+                    Click="OnZoomInClicked"
+                    Style="{StaticResource TitleBarButtonStyle}"
+                    ToolTipService.ToolTip="Zoom in (Ctrl+Plus)">
+                    <SymbolIcon Foreground="{ThemeResource ObverseZoomIconBrush}" Symbol="ZoomIn" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <InfoBar
+            x:Name="ImageInfoBar"
+            Grid.Row="1"
+            Title="Remote images blocked"
+            IsOpen="False"
+            Closed="OnImageInfoBarClosed"
+            Severity="Informational">
+            <InfoBar.Content>
+                <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="AllowDocumentImagesButton" Content="Allow for this document" Click="OnAllowImagesForDocumentClicked" />
+                    <Button Content="Always allow" Click="OnAllowImagesAlwaysClicked" />
+                    <Button Content="This session only" Click="OnAllowImagesSessionClicked" />
+                </StackPanel>
+            </InfoBar.Content>
+        </InfoBar>
+
+        <Grid
+            x:Name="FindBar"
+            Grid.Row="2"
+            Padding="12,8"
+            Background="{ThemeResource ObverseChromeBrush}"
+            BorderBrush="{ThemeResource ObverseBorderBrush}"
+            BorderThickness="0,0,0,1"
+            ColumnSpacing="8"
+            RowSpacing="8"
+            Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBox x:Name="FindBox" PlaceholderText="Find" KeyDown="OnFindBoxKeyDown" TextChanged="OnFindTextChanged" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                <Button Content="Previous" Click="OnFindPreviousClicked" />
+                <Button Content="Next" Click="OnFindNextClicked" />
+                <CheckBox x:Name="MatchCaseBox" Margin="8,0,0,0" MinWidth="0" Content="Match case" Click="OnFindOptionsChanged" />
+                <CheckBox x:Name="WholeWordBox" MinWidth="0" Content="Whole word" Click="OnFindOptionsChanged" />
+                <CheckBox x:Name="RegexBox" MinWidth="0" Content="Regular expression" Click="OnFindOptionsChanged" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+                <TextBlock x:Name="FindStatusText" VerticalAlignment="Center" Foreground="{ThemeResource ObverseMutedForegroundBrush}" />
+                <Button Content="Close" Click="OnFindCloseClicked" />
+            </StackPanel>
+
+            <TextBox x:Name="ReplaceBox" Grid.Row="1" PlaceholderText="Replace" KeyDown="OnReplaceBoxKeyDown" />
+            <StackPanel x:Name="ReplaceButtons" Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                <Button Content="Replace" Click="OnReplaceOneClicked" />
+                <Button Content="Replace all" Click="OnReplaceAllClicked" />
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="ContentGrid" Grid.Row="3">
+            <RichEditBox
+                x:Name="Editor"
+                Padding="32,20,32,20"
+                AcceptsReturn="True"
+                AllowDrop="False"
+                BorderThickness="0"
+                ClipboardCopyFormat="PlainText"
+                CornerRadius="0"
+                DisabledFormattingAccelerators="All"
+                FontFamily="Consolas"
+                IsSpellCheckEnabled="True"
+                IsTextPredictionEnabled="False"
+                Paste="OnEditorPaste"
+                PreviewKeyDown="OnEditorPreviewKeyDown"
+                SelectionChanged="OnEditorSelectionChanged"
+                SelectionHighlightColor="{ThemeResource ObverseSelectionBrush}"
+                SelectionHighlightColorWhenNotFocused="{ThemeResource ObverseSelectionBrush}"
+                TextChanged="OnEditorTextChanged"
+                TextCompositionEnded="OnEditorCompositionEnded"
+                TextCompositionStarted="OnEditorCompositionStarted"
+                TextWrapping="Wrap">
+                <RichEditBox.Resources>
+                    <!-- Per-theme copies of the App.xaml Obverse brushes, because StaticResource aliases here resolve only once -->
+                    <ResourceDictionary>
+                        <ResourceDictionary.ThemeDictionaries>
+                            <ResourceDictionary x:Key="Dark">
+                                <SolidColorBrush x:Key="TextControlBackground" Color="#1E1E1E" />
+                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1E1E1E" />
+                                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#1E1E1E" />
+                                <SolidColorBrush x:Key="TextControlForeground" Color="#D1D7E0" />
+                                <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#D1D7E0" />
+                                <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#D1D7E0" />
+                                <SolidColorBrush x:Key="TextControlBorderBrush" Color="#1E1E1E" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#1E1E1E" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#1E1E1E" />
+                            </ResourceDictionary>
+                            <ResourceDictionary x:Key="Light">
+                                <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF" />
+                                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+                                <SolidColorBrush x:Key="TextControlForeground" Color="#1F2328" />
+                                <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#1F2328" />
+                                <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#1F2328" />
+                                <SolidColorBrush x:Key="TextControlBorderBrush" Color="#FFFFFF" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FFFFFF" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FFFFFF" />
+                            </ResourceDictionary>
+                        </ResourceDictionary.ThemeDictionaries>
+                    </ResourceDictionary>
+                </RichEditBox.Resources>
+            </RichEditBox>
+        </Grid>
+
+        <Grid
+            x:Name="StatusBar"
+            Grid.Row="4"
+            Padding="12,4"
+            Background="{ThemeResource ObverseChromeBrush}"
+            BorderBrush="{ThemeResource ObverseBorderBrush}"
+            BorderThickness="0,1,0,0"
+            ColumnSpacing="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusMessageText" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="StatusWarningText" Foreground="{ThemeResource ObverseWarningForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="PositionText" Grid.Column="1" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock x:Name="WordCountText" Grid.Column="2" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock x:Name="ZoomText" Grid.Column="3" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock x:Name="LineEndingText" Grid.Column="4" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+            <TextBlock x:Name="EncodingText" Grid.Column="5" Foreground="{ThemeResource ObverseMutedForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+        </Grid>
+    </Grid>
+</Window>
